@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Teacher's Day - Aditya Sir</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #0f0f23 0%, #1e1e3f 50%, #000000 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .card {
+            width: 450px;
+            height: 600px;
+            border-radius: 20px;
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            background: linear-gradient(135deg, #1e3c72, #2a5298, #000051);
+            color: white;
+        }
+
+        .card:hover {
+            transform: translateY(-15px) scale(1.05);
+            box-shadow: 0 40px 80px rgba(100, 255, 218, 0.3);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y="20" font-size="8" fill="rgba(255,255,255,0.1)">E=mc²</text><text y="35" x="20" font-size="6" fill="rgba(255,255,255,0.1)">F=ma</text><text y="50" x="5" font-size="7" fill="rgba(255,255,255,0.1)">v=λf</text><text y="65" x="30" font-size="6" fill="rgba(255,255,255,0.1)">P=IV</text><text y="80" x="10" font-size="7" fill="rgba(255,255,255,0.1)">∆E=hf</text></svg>') repeat;
+            opacity: 0.2;
+            animation: float 25s infinite linear;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            100% { transform: translateY(-30px) rotate(360deg); }
+        }
+
+        .physics-symbols {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            font-size: 80px;
+            opacity: 0.08;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            align-items: space-around;
+            padding: 30px;
+            pointer-events: none;
+        }
+
+        .atom {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            width: 100px;
+            height: 100px;
+            border: 3px solid rgba(100, 255, 218, 0.5);
+            border-radius: 50%;
+            animation: spin 15s infinite linear;
+        }
+
+        .atom::before, .atom::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 3px solid rgba(100, 255, 218, 0.3);
+            border-radius: 50%;
+            top: -3px;
+            left: -3px;
+            transform: rotate(60deg);
+        }
+
+        .atom::after {
+            transform: rotate(120deg);
+        }
+
+        .nucleus {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 10px;
+            height: 10px;
+            background: #64ffda;
+            border-radius: 50%;
+            box-shadow: 0 0 20px #64ffda;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .teacher-name {
+            font-size: 2.8rem;
+            font-weight: bold;
+            margin-bottom: 30px;
+            text-align: center;
+            color: #64ffda;
+            text-shadow: 0 0 20px rgba(100, 255, 218, 0.5);
+            z-index: 10;
+            position: relative;
+        }
+
+        .message {
+            font-size: 1.2rem;
+            line-height: 1.7;
+            text-align: center;
+            margin: 30px 0;
+            z-index: 10;
+            position: relative;
+            background: rgba(255,255,255,0.1);
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 5px solid #64ffda;
+            backdrop-filter: blur(10px);
+        }
+
+        .signature {
+            position: absolute;
+            bottom: 30px;
+            right: 30px;
+            font-style: italic;
+            font-size: 1rem;
+            color: #b8c5d6;
+            z-index: 10;
+        }
+
+        .footer {
+            position: absolute;
+            bottom: 60px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-style: italic;
+            font-size: 1rem;
+            color: #b8c5d6;
+            z-index: 10;
+        }
+
+        .emoji {
+            font-size: 1.5rem;
+            margin: 0 5px;
+        }
+
+        /* Particle effects */
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(100, 255, 218, 0.8);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        @keyframes particleFloat {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-700px) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .card {
+                width: 90%;
+                max-width: 400px;
+                height: 550px;
+                padding: 30px;
+            }
+            
+            .teacher-name {
+                font-size: 2.2rem;
+            }
+            
+            .message {
+                font-size: 1.1rem;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="atom">
+            <div class="nucleus"></div>
+        </div>
+        <div class="physics-symbols">
+            <span>⚛</span>
+            <span>∑</span>
+            <span>∞</span>
+            <span>π</span>
+            <span>∆</span>
+            <span>λ</span>
+            <span>∫</span>
+            <span>Ω</span>
+        </div>
+        
+        <div class="teacher-name">Dear Aditya Sir</div>
+        
+        <div class="message">
+            Just like how energy can neither be created nor destroyed, your wisdom and knowledge will stay with us forever! 
+            <br><br>
+            Thank you for making physics not just a subject, but a beautiful way to understand the universe. Your passion for science ignites curiosity in every student.
+            <br><br>
+            You've taught us that every problem has a solution - we just need to find the right formula! <span class="emoji">🔬⚡</span>
+        </div>
+        
+        <div class="footer">
+            With respect and gratitude <span class="emoji">🧪</span>
+        </div>
+        
+        <div class="signature">
+            - by Pratyoosh
+        </div>
+    </div>
+
+    <script>
+        // Enhanced hover effects
+        const card = document.querySelector('.card');
+        
+        card.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateY(-20px) scale(1.05)';
+            this.style.boxShadow = '0 50px 100px rgba(100, 255, 218, 0.4)';
+        });
+        
+        card.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateY(0) scale(1)';
+            this.style.boxShadow = '0 30px 60px rgba(0,0,0,0.5)';
+        });
+
+        // Enhanced floating particles effect
+        function createParticle() {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.top = '100%';
+            particle.style.animation = `particleFloat ${4 + Math.random() * 3}s linear`;
+            
+            // Random particle colors
+            const colors = ['rgba(100, 255, 218, 0.8)', 'rgba(255, 255, 255, 0.6)', 'rgba(100, 200, 255, 0.7)'];
+            particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+            
+            document.body.appendChild(particle);
+            
+            setTimeout(() => {
+                particle.remove();
+            }, 7000);
+        }
+
+        // Create particles more frequently
+        setInterval(createParticle, 800);
+
+        // Add glowing effect to nucleus
+        setInterval(() => {
+            const nucleus = document.querySelector('.nucleus');
+            nucleus.style.boxShadow = `0 0 ${20 + Math.random() * 20}px #64ffda`;
+        }, 2000);
+    </script>
+</body>
+</html>
